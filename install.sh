@@ -4,7 +4,7 @@
 set -euo pipefail
 
 DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PACKAGES=(zsh ghostty starship git tmux)
+PACKAGES=(zsh ghostty starship git tmux claude)
 BACKUP="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
 
 info() { printf '\033[1;35m==>\033[0m %s\n' "$*"; }

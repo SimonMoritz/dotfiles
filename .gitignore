@@ -1,0 +1,2 @@
+# The global ignore skips .claude; track the stowed Claude Code config here
+!/claude/.claude/

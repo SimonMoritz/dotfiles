@@ -24,6 +24,7 @@ Each top-level folder is a stow package mirroring `$HOME`:
 | `starship` | `.config/starship.toml`                           |
 | `git`      | `.gitconfig`, `.config/git/ignore`                |
 | `tmux`     | `.config/tmux/tmux.conf`                          |
+| `claude`   | `.claude/skills/*` (Claude Code skills)           |
 
 Machine-specific, untracked: `~/.zshrc.local`, `~/.gitconfig.local`.
 
@@ -37,6 +38,17 @@ Machine-specific, untracked: `~/.zshrc.local`, `~/.gitconfig.local`.
 - **fnm** instead of nvm – much faster startup, auto-switches on `.nvmrc`.
 - **Ghostty** – JetBrainsMono Nerd Font, Catppuccin that follows macOS light/dark,
   tabs in the titlebar, `⌘\`` drop-down quick terminal, left ⌥ as Alt.
+
+## Claude Code skills
+
+Personal skills live in `claude/.claude/skills/<name>/SKILL.md` and are linked file by
+file into `~/.claude/skills`, so the rest of `~/.claude` (sessions, settings, caches)
+stays untracked. The global gitignore skips `.claude`, so `.gitignore` here re-includes it.
+
+- **socratic** – teaches by asking questions instead of explaining. Tutor mode drills a
+  topic to mastery with a skill map and saves progress to `~/.claude/socratic/`;
+  dialogue mode questions an idea or decision you hold. Adapted from Jane Street's
+  [socratic-tutor](https://github.com/janestreet/agent_skills/tree/master/socratic-tutor) (MIT).
 
 ## Commit signing
 
