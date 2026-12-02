@@ -19,6 +19,13 @@ brew "tmux"
 brew "neovim"
 brew "stow"
 
+# GNU tools, put ahead of the BSD ones on PATH in .zprofile
+brew "coreutils"
+brew "gnu-sed"
+brew "grep"
+brew "findutils"
+brew "gawk"
+
 # Git
 brew "git"
 brew "git-lfs"
