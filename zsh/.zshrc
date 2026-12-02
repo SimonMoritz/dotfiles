@@ -167,3 +167,4 @@ mkcd() { mkdir -p -- "$1" && cd -- "$1" }
 (( $+commands[starship] )) && eval "$(starship init zsh)"
 
 [[ -r ~/.zshrc.local ]] && source ~/.zshrc.local
+export OLLAMA_NOHISTORY=1
