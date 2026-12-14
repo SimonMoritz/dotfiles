@@ -166,5 +166,29 @@ mkcd() { mkdir -p -- "$1" && cd -- "$1" }
 # ---------------------------------------------------------------------------
 (( $+commands[starship] )) && eval "$(starship init zsh)"
 
+# Transient prompt: once Enter is pressed, collapse the full prompt line
+# (user, dir, git, time...) to a bare `❯`, so scrollback stays clean and
+# copied terminal output doesn't carry personal details. The full prompt
+# comes back for the next command.
+_transient_full_prompt=$PROMPT
+_transient_full_rprompt=$RPROMPT
+_transient_prompt_collapse() {
+  PROMPT='%F{magenta}❯%f ' RPROMPT=''
+  zle .reset-prompt
+}
+_transient_prompt_restore() {
+  PROMPT=$_transient_full_prompt RPROMPT=$_transient_full_rprompt
+}
+autoload -Uz add-zle-hook-widget add-zsh-hook
+add-zle-hook-widget line-finish _transient_prompt_collapse
+add-zsh-hook precmd _transient_prompt_restore
+# Ctrl-C at the prompt aborts the line without line-finish, so collapse here
+# too. Only acts while editing a line; returning 128+signal keeps the normal
+# interrupt behaviour everywhere else.
+TRAPINT() {
+  zle && _transient_prompt_collapse
+  return $(( 128 + $1 ))
+}
+
 [[ -r ~/.zshrc.local ]] && source ~/.zshrc.local
 export OLLAMA_NOHISTORY=1
